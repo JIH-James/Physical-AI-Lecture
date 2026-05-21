@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>건솔루션 AI/DT 워크숍 — 정일화 센터장</title>
+<meta name="description" content="수강생이 듣고 끝나는 강의가 아니라, 자기 준비 상태를 눈으로 확인하는 워크숍입니다." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c-bg: #f6f8fb;
+    --c-surface: #ffffff;
+    --c-border: #e3e8ef;
+    --c-text: #1f2a37;
+    --c-text-muted: #6b7280;
+    --c-accent: #1e3a8a;
+    --c-accent-soft: #e8efff;
+    --c-step1: #0f9488;
+    --c-step2: #2563eb;
+    --c-step3: #f59e0b;
+    --c-step4: #1e3a8a;
+    --c-success: #10b981;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, .06);
+    --shadow-md: 0 6px 24px rgba(15, 23, 42, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header.site-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 56px 0 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.site-header::after {
+    content: '';
+    position: absolute;
+    right: -100px; top: -80px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(255,255,255,.08), transparent 70%);
+    border-radius: 50%;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 900;
+    margin: 0 0 12px;
+    letter-spacing: -.02em;
+  }
+  header .subtitle {
+    font-size: clamp(15px, 1.6vw, 17px);
+    color: rgba(255,255,255,.85);
+    max-width: 760px;
+    margin: 0;
+  }
+  header .meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    font-size: 14px;
+    color: rgba(255,255,255,.75);
+    flex-wrap: wrap;
+  }
+  header .meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Section */
+  section.block {
+    margin: 40px 0;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-accent);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .section-headline {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    letter-spacing: -.01em;
+  }
+  .section-desc {
+    color: var(--c-text-muted);
+    margin: 0 0 24px;
+    font-size: 15px;
+  }
+
+  /* Materials card */
+  .materials-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+  }
+  .materials-card .icon-wrap {
+    width: 56px; height: 56px;
+    background: var(--c-accent-soft);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .materials-card h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .materials-card p { margin: 0; color: var(--c-text-muted); font-size: 14px; }
+  .btn-primary {
+    background: var(--c-accent);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform .15s ease, background .15s ease;
+    border: 0;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .progress-top .label { font-weight: 700; font-size: 15px; }
+  .progress-top .value { font-weight: 800; font-size: 18px; color: var(--c-accent); }
+  .progress-bar {
+    height: 10px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0f9488 0%, #2563eb 50%, #1e3a8a 100%);
+    transition: width .4s cubic-bezier(.22, .61, .36, 1);
+    border-radius: 999px;
+  }
+  .progress-status { margin-top: 10px; font-size: 13px; color: var(--c-text-muted); }
+
+  /* Steps grid */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .steps { grid-template-columns: 1fr; } }
+
+  .step {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    padding: 22px;
+    position: relative;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+  .step:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .step.done { border-color: var(--c-success); background: #f0fdf4; }
+  .step.done .step-num { color: var(--c-success); }
+  .step.done::before {
+    content: '✓';
+    position: absolute; top: 14px; right: 16px;
+    width: 26px; height: 26px;
+    background: var(--c-success);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+
+  .step-num {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .step:nth-child(1) .step-num { color: var(--c-step1); }
+  .step:nth-child(2) .step-num { color: var(--c-step2); }
+  .step:nth-child(3) .step-num { color: var(--c-step3); }
+  .step:nth-child(4) .step-num { color: var(--c-step4); }
+  .step h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+  .step p { margin: 0 0 16px; color: var(--c-text-muted); font-size: 14px; flex-grow: 1; }
+  .step-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text-muted);
+    user-select: none;
+  }
+  .step-toggle .box {
+    width: 20px; height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    transition: all .15s ease;
+  }
+  .step.done .step-toggle .box {
+    background: var(--c-success);
+    border-color: var(--c-success);
+  }
+  .step.done .step-toggle .box::after {
+    content: '✓'; color: #fff; font-size: 13px; font-weight: 700;
+  }
+
+  /* Handout callout */
+  .callout {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: #1e3a8a;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 20px;
+  }
+
+  /* Form section */
+  .form-section {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--c-accent);
+    border: 1px solid var(--c-accent);
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-ghost:hover { background: var(--c-accent-soft); }
+  .form-frame {
+    width: 100%;
+    height: 900px;
+    border: 0;
+    border-radius: 10px;
+    background: #fafbfd;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 64px;
+    padding: 32px 0;
+    border-top: 1px solid var(--c-border);
+    color: var(--c-text-muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  footer strong { color: var(--c-text); }
+
+  /* Icons (SVG inline-friendly sizing) */
+  .icon { width: 24px; height: 24px; stroke-width: 2; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <span class="badge">건솔루션 AI / DT Center</span>
+    <h1>건솔루션 AI/DT 워크숍</h1>
+    <p class="subtitle">수강생이 듣고 끝나는 강의가 아니라, 자기 준비 상태를 눈으로 확인하는 강의로 만듭니다.</p>
+    <div class="meta">
+      <span>강사 : 정일화 센터장</span>
+      <span>·</span>
+      <span>건솔루션 AI / DT Center</span>
+      <span>·</span>
+      <span>기반 자료 : 2026.05.13 통화 및 후속 카카오톡 요청 내용</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 강의자료 다운로드 -->
+  <section class="block">
+    <p class="section-title">STEP 0 · 사전 준비</p>
+    <h2 class="section-headline">강의자료 다운로드</h2>
+    <p class="section-desc">워크숍 시작 전에 자료를 먼저 받아두세요. Google Drive 폴더에서 슬라이드, 핸드아웃, 참고 자료를 확인할 수 있습니다.</p>
+
+    <div class="materials-card">
+      <div style="display:flex; align-items:center; gap:20px; flex:1; min-width:260px;">
+        <div class="icon-wrap">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <polyline points="9 15 12 18 15 15"/>
+          </svg>
+        </div>
+        <div>
+          <h3>강의자료 패키지 (Google Drive)</h3>
+          <p>슬라이드 · 핸드아웃 · 직무 맵 · 포트폴리오 체크리스트</p>
+        </div>
+      </div>
+      <a class="btn-primary" href="https://drive.google.com/drive/folders/1Jndmkoc61aiUBdarsN428BszRw3RgDrg?usp=sharing" target="_blank" rel="noopener">
+        Drive에서 열기
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+          <path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4단계 워크플로우 -->
+  <section class="block">
+    <p class="section-title">워크숍 워크플로우</p>
+    <h2 class="section-headline">4단계로 자기 준비 상태를 점검합니다</h2>
+    <p class="section-desc">각 단계를 마치면 카드를 클릭해 체크하세요. 진행률이 자동으로 업데이트됩니다.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="label">나의 진행률</span>
+        <span class="value"><span id="progress-percent">0</span>%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-status" id="progress-status">아직 시작 전입니다. 첫 단계부터 점검해보세요.</div>
+    </div>
+
+    <div class="steps" id="steps">
+      <div class="step" data-step="1">
+        <div class="step-num">01</div>
+        <h4>질문 수집</h4>
+        <p>강의 시작 시 직무 / 기술 / 취업 질문을 모읍니다.</p>
+        <div class="step-toggle"><span class="box"></span><span>완료로 표시</span></div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-num">02</div>
+        <h4>직무 매칭</h4>
+        <p>본인 프로젝트를 로봇 SW, perception, navigation, simulation, AI agent에 연결합니다.</p>
+        <div class="step-toggle"><span class="box"></span><span>완료로 표시</span></div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-num">03</div>
+        <h4>증거 점검</h4>
+        <p>결과물, 코드, 데이터, 실패 해결 과정, 재현 절차를 체크합니다.</p>
+        <div class="step-toggle"><span class="box"></span><span>완료로 표시</span></div>
+      </div>
+      <div class="step" data-step="4">
+        <div class="step-num">04</div>
+        <h4>로드맵 작성</h4>
+        <p>2주 안에 보완할 산출물과 지원 직무를 정리합니다.</p>
+        <div class="step-toggle"><span class="box"></span><span>완료로 표시</span></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      핸드아웃은 '직무 맵 + 포트폴리오 체크리스트 + 개인 로드맵' 세 장으로 압축됩니다.
+    </div>
+  </section>
+
+  <!-- 질문 입력 -->
+  <section class="block">
+    <p class="section-title">STEP · 질문 제출</p>
+    <h2 class="section-headline">강사에게 질문 보내기</h2>
+    <p class="section-desc">아래 폼에 질문을 적어주시면 워크숍 중 또는 후속 자료에서 함께 다루겠습니다. 폼이 보이지 않으면 우측 버튼으로 새 창에서 열어주세요.</p>
+
+    <div class="form-section">
+      <div class="form-toolbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <strong style="font-size:15px;">질문 입력 폼</strong>
+        </div>
+        <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScjmOMma-1WYxGRqDN3Pcg8gKhj4xTOHcfzpdkN_NEQlp2jpw/viewform" target="_blank" rel="noopener">
+          새 창에서 열기
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+      </div>
+      <iframe
+        class="form-frame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLScjmOMma-1WYxGRqDN3Pcg8gKhj4xTOHcfzpdkN_NEQlp2jpw/viewform?embedded=true"
+        loading="lazy"
+        title="질문 입력 폼">
+        로딩 중...
+      </iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>건솔루션 AI / DT Center</strong> · 정일화 센터장 (robotjames12@gmail.com)<br>
+    © 2026 Keonsolution. 본 페이지는 워크숍 수강생 전용 인터랙티브 자료입니다.
+  </div>
+</footer>
+
+<script>
+  // 4단계 진행률 + 체크 상태 (브라우저 로컬 저장)
+  const STORAGE_KEY = 'kss_workshop_progress_v1';
+  const steps = document.querySelectorAll('.step');
+  const fill = document.getElementById('progress-fill');
+  const percentEl = document.getElementById('progress-percent');
+  const statusEl = document.getElementById('progress-status');
+
+  const STATUS_MSG = {
+    0: '아직 시작 전입니다. 첫 단계부터 점검해보세요.',
+    1: '좋은 출발입니다. 직무 매칭 단계로 진행해주세요.',
+    2: '절반 왔습니다. 증거 점검 단계로 넘어가세요.',
+    3: '거의 다 왔습니다. 마지막 로드맵 작성만 남았습니다.',
+    4: '모든 단계를 완료했습니다. 핸드아웃과 로드맵을 다시 한 번 점검해보세요.'
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function render(state) {
+    let done = 0;
+    steps.forEach(s => {
+      const id = s.dataset.step;
+      if (state[id]) { s.classList.add('done'); done++; }
+      else { s.classList.remove('done'); }
+    });
+    const pct = Math.round((done / steps.length) * 100);
+    fill.style.width = pct + '%';
+    percentEl.textContent = pct;
+    statusEl.textContent = STATUS_MSG[done] || STATUS_MSG[0];
+  }
+  let state = loadState();
+  steps.forEach(step => {
+    step.addEventListener('click', () => {
+      const id = step.dataset.step;
+      state[id] = !state[id];
+      saveState(state);
+      render(state);
+    });
+  });
+  render(state);
+</script>
+
+</body>
+</html>
